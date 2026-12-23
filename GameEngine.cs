@@ -26,18 +26,30 @@ namespace GrossesProjektPong.Models
 
         }
 
-        public void ResetBall()
-        {
-        
-            
-            
-           
-            Ball.PositionX = (GameSettings.FieldWidth - Ball.Width) / 2;
+       public void ResetBall()
+{
 
+    Ball.PositionX = (GameSettings.FieldWidth - Ball.Width) / 2;
+    Ball.PositionY = (GameSettings.FieldHeight - Ball.Height) / 2;
+    Ball.SpeedX = Settings.BallStartSpeed;
+    Ball.SpeedY = 2;
+    if (Random.Shared.Next(2) == 0)
+    {
+        Ball.SpeedX = -Ball.SpeedX; //nachlinks
+    }
+}
 
-        }
+public void CalculateNextStep()
+{
+    Ball.PositionX += Ball.SpeedX;
+    Ball.PositionY += Ball.SpeedY;
 
+    paddle.PositionY += paddle.SpeedY;
+    paddle.PositionY = Math.Clamp(paddle.PositionY, 0, GameSettings.FieldHeight - paddle.Height);
 
+    
+
+}
 
     }
 }
