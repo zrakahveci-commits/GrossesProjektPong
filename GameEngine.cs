@@ -44,12 +44,25 @@ public void CalculateNextStep()
     Ball.PositionX += Ball.SpeedX;
     Ball.PositionY += Ball.SpeedY;
 
-    paddle.PositionY += paddle.SpeedY;
-    paddle.PositionY = Math.Clamp(paddle.PositionY, 0, GameSettings.FieldHeight - paddle.Height);
+    PaddleLeft.PositionY += PaddleLeft.SpeedY;
+    PaddleLeft.PositionY = Math.Clamp(PaddleLeft.PositionY, 0, GameSettings.FieldHeight - PaddleLeft.Height);
 
-    
+    PaddleRight.PositionY += PaddleRight.SpeedY;
+    PaddleRight.PositionY = Math.Clamp(PaddleRight.PositionY, 0, GameSettings.FieldHeight - PaddleRight.Height);
 
+    Ball.PositionX += Ball.SpeedX;
+    Ball.PositionY += Ball.SpeedY;
 }
 
+    public void CheckHit() {
+
+    if (Ball.PositionY <= 0 || Ball.PositionY + Ball.Height >= GameSettings.FieldHeight) {
+        Ball.SpeedY = -Ball.SpeedY;
+
+    }
+
+
+
+}
     }
 }
